@@ -181,7 +181,7 @@ ul.filebird-block-filebird-gallery{margin:auto!important;padding:0!important;wid
 </div>
 </div>
 
-<script src="/koupelni2-navrh/predani/web/_cms/site-runtime.js?v=20261113-valach-2" defer=""></script><script src="/koupelni2-navrh/predani/web/_design/finish.js?v=20261113-valach-2" defer></script><script src="/koupelni2-navrh/predani/web/_design/chapters.js?v=20261113-valach-2" defer></script><script src="/koupelni2-navrh/predani/web/_design/performance.js?v=20261031-parking-4" defer></script><script data-k2-consent="20261208-sem-1">(()=>{
+<script src="/koupelni2-navrh/predani/web/_cms/site-runtime.js?v=20261113-valach-2" defer=""></script><script src="/koupelni2-navrh/predani/web/_design/finish.js?v=20261113-valach-2" defer></script><script src="/koupelni2-navrh/predani/web/_design/chapters.js?v=20261113-valach-2" defer></script><script src="/koupelni2-navrh/predani/web/_design/performance.js?v=20261031-parking-4" defer></script><script data-k2-consent="20261208-sem-2">(()=>{
  'use strict';
  // Cookie lišta + měření Seznam (SEM) pro koupelni.hireal.cz – FD 8. 12. 2026.
  // Měřicí kód Seznamu se načte až po souhlasu. Bez souhlasu se na Seznam nic neposílá.
@@ -214,7 +214,10 @@ ul.filebird-block-filebird-gallery{margin:auto!important;padding:0!important;wid
  function revoke(){
   queue.length=0;
   if(typeof window.SEM==='function'){try{window.SEM('updateConsent',mode('denied'));}catch(e){}}
-  ['sid','udid'].forEach(function(n){document.cookie=n+'=; Max-Age=0; path=/';document.cookie=n+'=; Max-Age=0; path=/; domain='+location.hostname;});
+  // Seznam ukládá sid a udid na celou doménu (hireal.cz), proto mazat i na nadřazených doménách.
+  var parts=location.hostname.split('.'),domains=[''];
+  for(var i=0;i<parts.length-1;i++)domains.push('; domain='+parts.slice(i).join('.'));
+  ['sid','udid'].forEach(function(n){domains.forEach(function(d){document.cookie=n+'=; Max-Age=0; path=/'+d;});});
  }
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
  function link(text,url,blank){var a=el('a','',text);a.href=url;if(blank){a.target='_blank';a.rel='noopener';}return a;}

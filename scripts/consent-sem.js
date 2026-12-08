@@ -31,7 +31,10 @@
  function revoke(){
   queue.length=0;
   if(typeof window.SEM==='function'){try{window.SEM('updateConsent',mode('denied'));}catch(e){}}
-  ['sid','udid'].forEach(function(n){document.cookie=n+'=; Max-Age=0; path=/';document.cookie=n+'=; Max-Age=0; path=/; domain='+location.hostname;});
+  // Seznam ukládá sid a udid na celou doménu (hireal.cz), proto mazat i na nadřazených doménách.
+  var parts=location.hostname.split('.'),domains=[''];
+  for(var i=0;i<parts.length-1;i++)domains.push('; domain='+parts.slice(i).join('.'));
+  ['sid','udid'].forEach(function(n){domains.forEach(function(d){document.cookie=n+'=; Max-Age=0; path=/'+d;});});
  }
  function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e;}
  function link(text,url,blank){var a=el('a','',text);a.href=url;if(blank){a.target='_blank';a.rel='noopener';}return a;}
