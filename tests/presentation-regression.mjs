@@ -31,3 +31,12 @@ assert(clips.includes('url(#k2-clip-0-SVGID_2_)'));
 assert(clips.includes('url(#k2-clip-1-SVGID_2_)'));
 assert.equal(present(clips,'test/index.html'),clips);
 console.log('PASS: embedded floor-plan clipping stays local and SVG IDs are unique.');
+
+import {addConsent,consentRevision} from '../scripts/consent.mjs';
+const withConsent=addConsent(home);
+assert.equal(addConsent(withConsent),withConsent);
+assert.equal((withConsent.match(/data-k2-consent=/g)||[]).length,1);
+assert(withConsent.includes(`data-k2-consent="${consentRevision}"`));
+assert(withConsent.indexOf('data-k2-consent')<withConsent.lastIndexOf('</body>'));
+assert(withConsent.includes('l.seznam.cz/sul.js'));
+console.log('PASS: cookie consent and Seznam measurement are injected once per page.');
